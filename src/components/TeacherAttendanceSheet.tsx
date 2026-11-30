@@ -235,12 +235,14 @@ const TeacherAttendanceSheet = ({ subjects = [], classes }: TeacherAttendanceShe
 
       // Un créneau est considéré comme déjà émargé si le professeur a déjà émargé sur ce créneau horaire ce jour-là
       const isTaken = existingEmargements.some((e) => {
-        if (!e.debut.startsWith(formData.date)) return false;
+        const debutStr = typeof e.debut === "number" || (typeof e.debut === "string" && /^\d+$/.test(e.debut.trim())) ? new Date(Number(e.debut) < 1e12 ? Number(e.debut) * 1000 : Number(e.debut)).toISOString() : String(e.debut || "");
+        const finStr = e.fin == null ? "" : typeof e.fin === "number" || (typeof e.fin === "string" && /^\d+$/.test(e.fin.trim())) ? new Date(Number(e.fin) < 1e12 ? Number(e.fin) * 1000 : Number(e.fin)).toISOString() : String(e.fin);
+        if (!debutStr.startsWith(formData.date)) return false;
         const emargementClasses = Array.isArray(e.classes)
           ? e.classes.map((classe: any) => classe.id)
           : [e.classeId];
-        const eStart = e.debut.split("T")[1]?.substring(0, 5) || "";
-        const eEnd = e.fin?.split("T")[1]?.substring(0, 5) || "";
+        const eStart = debutStr.split("T")[1]?.substring(0, 5) || "";
+        const eEnd = finStr ? finStr.split("T")[1]?.substring(0, 5) || "" : "";
         const timeOverlaps = eEnd
           ? eStart < parsed.endRaw && eEnd > parsed.startRaw
           : eStart >= parsed.startRaw && eStart < parsed.endRaw;

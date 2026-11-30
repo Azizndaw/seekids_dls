@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { SchoolAverageDTO, useGetClasseAverage } from "@/hooks/useAverage";
 import { useClasses, useGetSchool, useStudents } from "@/hooks/useUsers";
 import { useSchoolLogo } from "@/hooks/useSchoolLogo";
+import { toDayKey } from "@/utils/gradeUtils";
 
 interface DifficultyGrade {
     discipline: string;
@@ -184,7 +185,7 @@ const DifficultyReportGenerator: React.FC<DifficultyReportGeneratorProps> = ({ a
             const absenceDays = new Set();
             const retardDays = new Set();
             (student.attendance || (student as any).school_attendances || (student as any).attendances || []).forEach((record: any) => {
-                const date = record.date ? record.date.split("T")[0] : "";
+                const date = toDayKey(record.date);
                 if (record.type === "ABSCENCE") absenceDays.add(date);
                 if (record.type === "RETARD") retardDays.add(date);
             });

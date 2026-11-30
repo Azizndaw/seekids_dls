@@ -1,4 +1,4 @@
-import { getDB } from '../utils/db';
+import { getDB, normalizeDateString } from '../utils/db';
 import { Hono } from 'hono';
 type Env = { Bindings: { DB: D1Database } };
 const notes = new Hono<Env>();
@@ -175,7 +175,7 @@ notes.get('/averages/classes/:classeId', async (c) => {
     for (const a of allAttendancesRaw) {
         const sId = a.studentId as string;
         if (!attendanceByStudent[sId]) attendanceByStudent[sId] = [];
-        attendanceByStudent[sId].push(a);
+        attendanceByStudent[sId].push({ ...a, date: normalizeDateString(a.date) });
     }
 
     // 5. Group notes by student
@@ -189,7 +189,7 @@ notes.get('/averages/classes/:classeId', async (c) => {
             coefficient: n.coefficient,
             type: n.type,
             devoir: !!n.devoir,
-            date: n.date,
+            date: normalizeDateString(n.date),
             appreciation: n.appreciation,
             semestre: n.semester,
             disciplineId: n.disciplineId,

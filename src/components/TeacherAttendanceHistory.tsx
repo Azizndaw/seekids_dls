@@ -130,15 +130,27 @@ const TeacherAttendanceHistory = ({ subjects, classes }: TeacherAttendanceSheetP
   // Initialiser les données quand dbEmargements change
   useEffect(() => {
     if (dbEmargements) {
-      const formatted: AttendanceRecord[] = dbEmargements.map((em) => ({
+      const parseSqlDate = (d: any): string => {
+        if (!d) return new Date().toISOString();
+        if (typeof d === "number" || (typeof d === "string" && /^\d+$/.test(d.trim()))) {
+          const num = Number(d);
+          return new Date(num < 1e12 ? num * 1000 : num).toISOString();
+        }
+        return typeof d === "string" ? d : new Date(d).toISOString();
+      };
+      const formatted: AttendanceRecord[] = dbEmargements.map((em) => {
+        const debutIso = parseSqlDate(em.debut);
+        const finIso = parseSqlDate(em.fin);
+        const createdAtIso = parseSqlDate(em.createdAt);
+        return {
         id: em.id,
-        date: em.debut.split("T")[0],
+        date: debutIso.split("T")[0],
         courseSummary: em.content,
-        startTime: em.debut.slice(11, 16),
-        endTime: em.fin.slice(11, 16),
+        startTime: debutIso.slice(11, 16),
+        endTime: finIso.slice(11, 16),
         sessionCount: em.seanceCounter,
         notes: em.additionalInfo,
-        submittedAt: em.createdAt.split("T")[0],
+        submittedAt: createdAtIso.split("T")[0],
         teacherName: [(em.professeur?.prenom || em.professeurPrenom || ""), (em.professeur?.nom || em.professeurNom || "")].filter(Boolean).join(" "),
         class: Array.isArray(em.classes) && em.classes.length > 0
           ? em.classes.map((classe: any) => [classe.niveau, classe.nom].filter(Boolean).join(" ")).join(" + ")
@@ -147,7 +159,8 @@ const TeacherAttendanceHistory = ({ subjects, classes }: TeacherAttendanceSheetP
         classId: em.classe?.id || em.classeId,
         classIds: Array.isArray(em.classes) ? em.classes.map((classe: any) => classe.id) : [em.classe?.id || em.classeId],
         subjectId: em.discipline?.id || em.disciplineId,
-      }));
+      };
+      });
       setAttendanceRecords(formatted);
     }
   }, [dbEmargements]);

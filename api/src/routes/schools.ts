@@ -1,4 +1,4 @@
-import { getDB } from '../utils/db';
+import { getDB, normalizeDateString } from '../utils/db';
 import { Hono } from 'hono';
 
 type Env = { Bindings: { DB: D1Database } };
@@ -125,6 +125,7 @@ schools.get('/:schoolId/students', async (c) => {
     for (const a of attendanceRows as any[]) {
         (byStudent[a.studentId] ||= []).push({
             ...a,
+            date: normalizeDateString(a.date),
             discipline: { id: a.disciplineId, name: a.disciplineName },
         });
     }
@@ -323,7 +324,7 @@ schools.get('/:schoolId/students/:studentId/attendance', async (c) => {
      WHERE sa.studentId = ?
      ORDER BY sa.date DESC`
     ).bind(studentId).all();
-    return c.json(results);
+    return c.json((results as any[]).map((a) => ({ ...a, date: normalizeDateString(a.date) })));
 });
 
 // POST /api/schools/:schoolId/attendance

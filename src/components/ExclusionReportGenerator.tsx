@@ -149,10 +149,10 @@ const normalize = (s: string) =>
 // Converts an attendance date (ISO string, Date, or epoch seconds/ms) into a "YYYY-MM-DD" key.
 const toDayKey = (value: unknown): string => {
     if (value == null || value === "") return "";
-    if (typeof value === "string") return value.split(/[T ]/)[0];
+    if (typeof value === "string" && !/^\d+$/.test(value.trim())) return value.trim().split(/[T ]/)[0];
     let date: Date | null = null;
     if (value instanceof Date) date = value;
-    else if (typeof value === "number") date = new Date(value < 1e12 ? value * 1000 : value);
+    else if (typeof value === "number" || (typeof value === "string" && /^\d+$/.test(value.trim()))) { const n = Number(value); date = new Date(n < 1e12 ? n * 1000 : n); }
     if (!date || isNaN(date.getTime())) return String(value);
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");

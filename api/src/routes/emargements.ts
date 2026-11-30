@@ -1,4 +1,4 @@
-import { getDB } from '../utils/db';
+import { getDB, normalizeDateString } from '../utils/db';
 import { Hono } from 'hono';
 
 type Env = { Bindings: { DB: D1Database } };
@@ -17,6 +17,9 @@ const attendanceSelect = `SELECT e.*, d.name as disciplineName, c.nom as classeN
 
 const parseClasses = (row: any) => ({
     ...row,
+    debut: normalizeDateString(row.debut),
+    fin: normalizeDateString(row.fin),
+    createdAt: normalizeDateString(row.createdAt),
     classes: row.classesJson ? JSON.parse(row.classesJson) : [{
         id: row.classeId,
         nom: row.classeName,

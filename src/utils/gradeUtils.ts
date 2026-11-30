@@ -113,6 +113,37 @@ export const calculatePeriodStats = (allGrades: any[], period: "semestre1" | "se
 };
 
 /**
+ * Converts an attendance/grade date (ISO string, Date, or epoch seconds/ms) into a "YYYY-MM-DD" key.
+ */
+export const toDayKey = (value: unknown): string => {
+    if (value == null || value === "") return "";
+    if (typeof value === "string") {
+        const trimmed = value.trim();
+        if (!trimmed) return "";
+        if (!/^\d+$/.test(trimmed)) {
+            return trimmed.split(/[T ]/)[0];
+        }
+        const num = Number(trimmed);
+        const d = new Date(num < 1e12 ? num * 1000 : num);
+        if (!isNaN(d.getTime())) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+        }
+        return trimmed;
+    }
+    let date: Date | null = null;
+    if (value instanceof Date) date = value;
+    else if (typeof value === "number") date = new Date(value < 1e12 ? value * 1000 : value);
+    if (!date || isNaN(date.getTime())) return String(value);
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+};
+
+/**
  * Robustly converts any date format (string YYYY-MM-DD, DD/MM/YYYY, ISO, timestamp number, Date object)
  * into a capitalized French month name ("Octobre", "Novembre", etc.).
  */

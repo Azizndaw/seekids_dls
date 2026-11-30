@@ -1,4 +1,4 @@
-import { getDB } from '../utils/db';
+import { getDB, normalizeDateString } from '../utils/db';
 import { Hono } from 'hono';
 import { signToken, hashPassword, verifyPassword, type JWTPayload } from '../utils/jwt';
 
@@ -396,6 +396,7 @@ auth.get('/me/role/:role', async (c) => {
             for (const a of attendanceRows as any[]) {
                 (byStudent[a.studentId] ||= []).push({
                     ...a,
+                    date: normalizeDateString(a.date),
                     discipline: { id: a.disciplineId, name: a.disciplineName },
                 });
             }

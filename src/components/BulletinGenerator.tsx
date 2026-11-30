@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { SchoolAverageDTO, useGetClasseAverage } from "@/hooks/useAverage";
 import { useClasses, useGetSchool, useStudents } from "@/hooks/useUsers";
 import { useSchoolLogo } from "@/hooks/useSchoolLogo";
-import { calculatePeriodStats, calculateSubjectAverage } from "@/utils/gradeUtils";
+import { calculatePeriodStats, calculateSubjectAverage, toDayKey } from "@/utils/gradeUtils";
 
 interface GradeData {
   discipline: string;
@@ -114,7 +114,7 @@ const BulletinGenerator: React.FC<BulletinGeneratorProps> = ({ averageDto }) => 
       const retardDays = new Set();
       const attendanceRecords = student.attendance || student.school_attendances || student.attendances || [];
       attendanceRecords.forEach((record: any) => {
-        const date = record.date ? record.date.split("T")[0] : "";
+        const date = toDayKey(record.date);
         if (record.type === "ABSCENCE") absenceDays.add(date);
         if (record.type === "RETARD") retardDays.add(date);
       });
