@@ -139,11 +139,11 @@ const ParentInformationOverlay = ({
           </button>
 
           <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[1.35fr_1fr] lg:overflow-hidden">
-            <div className="relative min-h-[260px] overflow-hidden lg:min-h-[620px]">
+            <div className="relative h-[220px] shrink-0 overflow-hidden sm:h-[300px] lg:h-auto lg:min-h-[620px]">
               <img
-                src="/IMG_5189.jpg"
+                src="/dls-campus-2.jpg"
                 alt="Dakar Leaders School"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[center_42%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071a32] via-[#071a32]/25 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-white sm:p-8">
@@ -196,16 +196,16 @@ const ParentInformationOverlay = ({
               <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6">
                 <div className="overflow-hidden rounded-xl border-2 border-white shadow-lg">
                   <img
-                    src="/IMG_5188.jpg"
+                    src="/dls-campus-1.jpg"
                     alt="Dakar Leaders School site 1"
-                    className="h-24 w-full object-cover sm:h-28"
+                    className="h-28 w-full object-cover object-[center_42%] sm:h-32"
                   />
                 </div>
                 <div className="overflow-hidden rounded-xl border-2 border-white shadow-lg">
                   <img
-                    src="/WhatsApp%20Image%202026-08-04%20at%203.20.48%20PM.jpeg"
+                    src="/dls-school-life.jpg"
                     alt="Vie scolaire Dakar Leaders School"
-                    className="h-24 w-full object-cover object-center sm:h-28"
+                    className="h-28 w-full object-cover object-[center_28%] sm:h-32"
                   />
                 </div>
               </div>
