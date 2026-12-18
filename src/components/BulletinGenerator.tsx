@@ -22,6 +22,8 @@ interface GradeData {
   discipline: string;
   devoir: number;
   composition: number;
+  hasDevoir?: boolean;
+  hasComposition?: boolean;
   coefficient: number;
   appreciation: string;
   rank: number;
@@ -294,7 +296,13 @@ const BulletinGenerator: React.FC<BulletinGeneratorProps> = ({ averageDto }) => 
     yPos += 8;
 
     student.grades.forEach((grade, index) => {
-      const { moyenne, moyenneCoef } = calculateSubjectAverage(grade.devoir, grade.composition, grade.coefficient);
+      const { moyenne, moyenneCoef } = calculateSubjectAverage(
+        grade.devoir,
+        grade.composition,
+        grade.coefficient,
+        grade.hasDevoir,
+        grade.hasComposition,
+      );
       const discWidth = colPositions.devoir - colPositions.discipline - 4;
       const discLines = doc.splitTextToSize(grade.discipline, discWidth);
       const discY = yPos - (discLines.length > 1 ? (discLines.length - 1) * 1.5 : 0);

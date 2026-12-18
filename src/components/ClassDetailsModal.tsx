@@ -154,9 +154,18 @@ const ClassDetailsModal = ({ isOpen, onClose, className }: ClassDetailsModalProp
       return {
         ...student,
         semesterAverage: stats.average,
+        hasSemesterGrades: stats.totalCoef > 0,
       };
     })
-    .sort((a, b) => b.semesterAverage - a.semesterAverage);
+    .sort((a, b) => {
+      if (a.hasSemesterGrades !== b.hasSemesterGrades) {
+        return a.hasSemesterGrades ? -1 : 1;
+      }
+      if (a.semesterAverage !== b.semesterAverage) {
+        return b.semesterAverage - a.semesterAverage;
+      }
+      return `${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`);
+    });
 
   const calculateAverage = (grades: any[], semester: string) => {
     const period = semester === "" ? "all" : (semester.includes("1") ? "semestre1" : "semestre2");
@@ -164,8 +173,13 @@ const ClassDetailsModal = ({ isOpen, onClose, className }: ClassDetailsModalProp
   };
 
   const getRank = (studentId: string) => {
-    const index = sortedStudents.findIndex((s) => s.id === studentId);
-    return index + 1;
+    const student = sortedStudents.find((s) => s.id === studentId);
+    if (!student?.hasSemesterGrades) return null;
+
+    return sortedStudents.filter(
+      (candidate) =>
+        candidate.hasSemesterGrades && candidate.semesterAverage > student.semesterAverage,
+    ).length + 1;
   };
 
   const allSubjects = Array.from(
@@ -330,17 +344,16 @@ const ClassDetailsModal = ({ isOpen, onClose, className }: ClassDetailsModalProp
                       <div className="flex flex-col items-end gap-2">
                         <div className="flex gap-2">
                           <Badge variant="secondary" className="text-lg px-3 py-1">
-                            Rang: {rank}
-                            {rank === 1 ? "er" : "ème"}
+                            Rang: {rank === null ? "—" : `${rank}${rank === 1 ? "er" : "ème"}`}
                           </Badge>
                           <div className="flex flex-col items-center">
                             <Badge variant="outline" className="text-lg px-3 py-1">
-                              Moyenne: {student.generalAverage}/20
+                              Moyenne: {student.hasSemesterGrades ? `${student.semesterAverage.toFixed(2)}/20` : "Non noté"}
                             </Badge>
                             {(() => {
                               const weakest = getWeakestSubject(student.subjectAverages);
                               const interpretation = getAverageInterpretation(
-                                student.generalAverage,
+                                student.hasSemesterGrades ? student.semesterAverage : null,
                                 weakest,
                               );
                               return (

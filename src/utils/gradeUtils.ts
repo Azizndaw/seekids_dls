@@ -38,13 +38,19 @@ export const getAttendanceAlert = (absences: number) => {
  * Calculates the average for a subject based on devoirs and compositions.
  * Formula: (AvgDevoirs + AvgCompo) / 2 if both exist, otherwise just the one that exists.
  */
-export const calculateSubjectAverage = (devoir: number, composition: number, coefficient: number) => {
+export const calculateSubjectAverage = (
+    devoir: number,
+    composition: number,
+    coefficient: number,
+    hasDevoir = devoir > 0,
+    hasComposition = composition > 0,
+) => {
     let moyenne = 0;
-    if (devoir > 0 && composition > 0) {
+    if (hasDevoir && hasComposition) {
         moyenne = (devoir + composition) / 2;
-    } else if (devoir > 0) {
+    } else if (hasDevoir) {
         moyenne = devoir;
-    } else if (composition > 0) {
+    } else if (hasComposition) {
         moyenne = composition;
     }
 
@@ -88,7 +94,13 @@ export const calculatePeriodStats = (allGrades: any[], period: "semestre1" | "se
         const coef = discNotes[0].coefficient || 1;
 
         if (devoirs.length > 0 || compos.length > 0) {
-            const { moyenne, moyenneCoef } = calculateSubjectAverage(avgDevoir, avgCompo, coef);
+            const { moyenne, moyenneCoef } = calculateSubjectAverage(
+                avgDevoir,
+                avgCompo,
+                coef,
+                devoirs.length > 0,
+                compos.length > 0,
+            );
             totalCoef += coef;
             totalMoyenneCoef += moyenneCoef;
 
@@ -96,6 +108,8 @@ export const calculatePeriodStats = (allGrades: any[], period: "semestre1" | "se
                 discipline: discNotes[0].subject || discNotes[0].discipline?.name || "Matière",
                 devoir: parseFloat(avgDevoir.toFixed(2)),
                 composition: parseFloat(avgCompo.toFixed(2)),
+                hasDevoir: devoirs.length > 0,
+                hasComposition: compos.length > 0,
                 coefficient: coef,
                 average: moyenne,
                 moyenneCoef: moyenneCoef,

@@ -38,6 +38,9 @@ import { useSocket } from "@/socket/SocketContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { useGetNotesByStudentId } from "@/hooks/useNotes";
+import ParentInformationOverlay, {
+  getWeakSubjectsAndAverage,
+} from "@/components/parent/ParentInformationOverlay";
 
 type GradeEntry = {
   subject: string;
@@ -116,6 +119,8 @@ const ParentDashboard = () => {
     setGrades(cleaned || []);
   }, [activeChild, selectedChildGrades]);
 
+  const targetedStudentInfo = getWeakSubjectsAndAverage(grades);
+
   // Socket.IO listener for real-time notifications
   useEffect(() => {
     if (!socket || !activeChild) return;
@@ -176,6 +181,11 @@ const ParentDashboard = () => {
   if (!activeChild) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
+        <ParentInformationOverlay
+          childName={undefined}
+          generalAverage={null}
+          weakSubjects={[]}
+        />
         <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
             <div className="flex items-center space-x-3">
@@ -217,6 +227,11 @@ const ParentDashboard = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+      <ParentInformationOverlay
+        childName={`${activeChild.prenom || activeChild.firstName || ""} ${activeChild.nom || activeChild.lastName || ""}`.trim()}
+        generalAverage={targetedStudentInfo.generalAverage}
+        weakSubjects={targetedStudentInfo.weakSubjects}
+      />
       {/* Header */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
         <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
