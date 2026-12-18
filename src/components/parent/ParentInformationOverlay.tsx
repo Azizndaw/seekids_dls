@@ -185,80 +185,87 @@ const ParentInformationOverlay = ({
   if (showTargetedAlert) {
     return (
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 sm:p-6 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-2 sm:p-6 backdrop-blur-sm"
         role="dialog"
         aria-modal="true"
         aria-label="Alerte pédagogique">
-        <div className="relative w-full max-w-3xl rounded-[2rem] border-4 border-red-300 bg-white px-5 py-7 shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:px-10 sm:py-9">
-          <button
-            type="button"
-            onClick={() => setShowTargetedAlert(false)}
-            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white"
-            aria-label="Fermer l'alerte pédagogique">
-            <X className="h-5 w-5" />
-          </button>
-
-          <div className="flex items-start gap-4 pr-10">
-            <div className="hidden rounded-2xl bg-red-100 p-4 text-red-700 sm:block">
-              <AlertTriangle className="h-8 w-8" />
-            </div>
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-red-600">
-                Signalement pédagogique
-              </p>
-              <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-4xl">
-                Besoin de suivi renforcé
-              </h2>
-              {childName && (
-                <p className="mt-2 text-base font-semibold text-slate-600">
-                  Élève concerné : {childName}
+        <div className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[1.5rem] border-4 border-red-300 bg-white shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:rounded-[2rem]">
+          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex items-center gap-3 pr-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                <AlertTriangle className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-red-600">
+                  Signalement pédagogique
                 </p>
-              )}
+                <p className="text-lg font-black text-slate-950 sm:text-2xl">
+                  Besoin de suivi renforcé
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setShowTargetedAlert(false)}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-md active:scale-95"
+              aria-label="Fermer l'alerte pédagogique">
+              <X className="h-6 w-6" />
+            </button>
           </div>
 
-          {generalAverage !== null && (
-            <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4">
-              <div className="flex items-center gap-3">
-                <GraduationCap className="h-6 w-6 text-red-700" />
-                <p className="text-lg font-bold text-red-900">
-                  Moyenne générale : {generalAverage.toFixed(2)}/20
-                </p>
-              </div>
-            </div>
-          )}
-
-          {weakSubjects.length > 0 && (
-            <div className="mt-4">
-              <p className="mb-3 font-bold text-slate-800">
-                Matières nécessitant un renforcement :
+          <div className="min-h-0 overflow-y-auto px-4 py-5 sm:px-8 sm:py-6">
+            {childName && (
+              <p className="mb-4 text-base font-semibold text-slate-600">
+                Élève concerné : <span className="font-black text-slate-950">{childName}</span>
               </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {weakSubjects.map((item) => (
-                  <div
-                    key={item.subject}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                    <span className="font-semibold text-slate-700">{item.subject}</span>
-                    <span className="rounded-lg bg-red-600 px-3 py-1 font-black text-white">
-                      {item.average.toFixed(2)}/20
-                    </span>
-                  </div>
-                ))}
+            )}
+
+            {generalAverage !== null && (
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
+                <div className="flex items-center gap-3">
+                  <GraduationCap className="h-6 w-6 shrink-0 text-red-700" />
+                  <p className="text-lg font-bold text-red-900">
+                    Moyenne générale : {generalAverage.toFixed(2)}/20
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold leading-relaxed text-amber-900">
-            Merci d’accompagner votre enfant dans les révisions et de participer aux cours
-            de renforcement recommandés par l’établissement.
-          </p>
+            {weakSubjects.length > 0 && (
+              <div className="mt-4">
+                <p className="mb-3 font-bold text-slate-800">
+                  Matières nécessitant un renforcement :
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {weakSubjects.map((item) => (
+                    <div
+                      key={item.subject}
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                      <span className="font-semibold text-slate-700">{item.subject}</span>
+                      <span className="shrink-0 rounded-lg bg-red-600 px-3 py-1 font-black text-white">
+                        {item.average.toFixed(2)}/20
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-          <button
-            type="button"
-            onClick={() => setShowTargetedAlert(false)}
-            className="mt-6 w-full rounded-xl bg-slate-900 px-6 py-4 font-black text-white transition hover:bg-slate-800">
-            Fermer
-          </button>
+            <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold leading-relaxed text-amber-900">
+              Merci d’accompagner votre enfant dans les révisions et de participer aux cours
+              de renforcement recommandés par l’établissement.
+            </p>
+          </div>
+
+          <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-3 sm:p-4">
+            <button
+              type="button"
+              onClick={() => setShowTargetedAlert(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-4 text-lg font-black text-white shadow-md active:scale-[0.99]">
+              <X className="h-5 w-5" />
+              Fermer l’alerte
+            </button>
+          </div>
         </div>
       </div>
     );
