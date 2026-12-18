@@ -125,58 +125,99 @@ const ParentInformationOverlay = ({
   if (showReportCard) {
     return (
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 sm:p-6 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-2 sm:p-5 backdrop-blur-md"
         role="dialog"
         aria-modal="true"
         aria-label="Remise des carnets du premier trimestre">
-        <div className="relative flex max-h-[94vh] w-full max-w-5xl flex-col items-center overflow-auto rounded-[2rem] border-4 border-amber-300 bg-gradient-to-br from-[#fffaf0] via-white to-[#edf5ff] px-5 py-7 text-center shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:px-10 sm:py-10">
+        <div className="relative flex max-h-[96dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.5rem] border-[3px] border-amber-300 bg-[#071a32] shadow-[0_30px_100px_rgba(0,0,0,.65)] sm:rounded-[2rem]">
           <button
             type="button"
             onClick={closeReportCard}
-            className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:scale-105 hover:bg-slate-800"
+            className="absolute right-3 top-3 z-30 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white/70 bg-slate-950/85 text-white shadow-xl backdrop-blur-sm transition active:scale-95"
             aria-label="Fermer l'annonce">
             <X className="h-6 w-6" />
           </button>
 
-          <img src={logo} alt="Dakar Leaders School" className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
-
-          <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-amber-800 sm:text-sm">
-            <CalendarDays className="h-5 w-5" />
-            Information importante
-          </div>
-
-          <h1 className="mt-5 text-3xl font-black leading-tight text-slate-900 sm:text-5xl">
-            Remise des carnets
-          </h1>
-          <h2 className="mt-2 text-xl font-bold text-blue-900 sm:text-3xl">
-            Premier trimestre
-          </h2>
-
-          <div className="mt-7 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-            <div className="hidden h-px bg-amber-400 sm:block" />
-            <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 px-6 py-5 shadow-md">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-800">Date</p>
-              <p className="mt-2 text-2xl font-black text-slate-950 sm:text-4xl">
-                Mercredi
-              </p>
-              <p className="mt-1 text-xl font-black text-blue-900 sm:text-3xl">
-                23 décembre 2026
-              </p>
+          <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[1.35fr_1fr] lg:overflow-hidden">
+            <div className="relative min-h-[260px] overflow-hidden lg:min-h-[620px]">
+              <img
+                src="/IMG_5189.jpg"
+                alt="Dakar Leaders School"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071a32] via-[#071a32]/25 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5 text-white sm:p-8">
+                <div className="mb-3 flex items-center gap-3">
+                  <img src={logo} alt="Logo Dakar Leaders School" className="h-14 w-14 rounded-full bg-white p-1 object-contain sm:h-16 sm:w-16" />
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-[0.22em] text-amber-300">
+                      Dakar Leaders School
+                    </p>
+                    <p className="text-sm font-bold text-white/90">Année scolaire 2026-2027</p>
+                  </div>
+                </div>
+                <p className="max-w-xl text-xl font-black leading-tight sm:text-3xl">
+                  Ensemble pour le suivi scolaire de nos élèves
+                </p>
+              </div>
             </div>
-            <div className="hidden h-px bg-amber-400 sm:block" />
+
+            <div className="relative flex flex-col bg-gradient-to-br from-[#fffaf0] via-white to-[#edf5ff] px-5 pb-5 pt-7 text-center sm:px-8 sm:pb-7 sm:pt-9 lg:px-9">
+              <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-amber-900 sm:text-xs">
+                <CalendarDays className="h-4 w-4" />
+                Information aux parents
+              </div>
+
+              <h1 className="mt-5 text-3xl font-black leading-none text-[#071a32] sm:text-5xl">
+                REMISE
+              </h1>
+              <p className="mt-1 text-lg font-black uppercase tracking-[0.15em] text-blue-800 sm:text-2xl">
+                des carnets
+              </p>
+              <p className="mt-1 text-sm font-bold uppercase tracking-[0.18em] text-slate-500">
+                Premier trimestre
+              </p>
+
+              <div className="mx-auto mt-5 w-full max-w-md rounded-[1.25rem] border-2 border-amber-400 bg-[#071a32] px-4 py-4 text-white shadow-xl sm:mt-6 sm:py-5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+                  Rendez-vous le
+                </p>
+                <p className="mt-1 text-2xl font-black sm:text-4xl">Mercredi</p>
+                <p className="mt-1 text-xl font-black text-amber-300 sm:text-3xl">
+                  23 décembre 2026
+                </p>
+              </div>
+
+              <p className="mx-auto mt-5 max-w-md text-sm font-bold leading-relaxed text-slate-700 sm:text-base">
+                Les parents sont priés d’être présents pour prendre connaissance des résultats
+                du premier trimestre et échanger avec l’établissement.
+              </p>
+
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6">
+                <div className="overflow-hidden rounded-xl border-2 border-white shadow-lg">
+                  <img
+                    src="/IMG_5188.jpg"
+                    alt="Dakar Leaders School site 1"
+                    className="h-24 w-full object-cover sm:h-28"
+                  />
+                </div>
+                <div className="overflow-hidden rounded-xl border-2 border-white shadow-lg">
+                  <img
+                    src="/WhatsApp%20Image%202026-08-04%20at%203.20.48%20PM.jpeg"
+                    alt="Vie scolaire Dakar Leaders School"
+                    className="h-24 w-full object-cover object-center sm:h-28"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeReportCard}
+                className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#071a32] px-6 py-4 text-base font-black text-white shadow-lg transition active:scale-[0.99] sm:text-lg">
+                J’ai pris connaissance
+              </button>
+            </div>
           </div>
-
-          <p className="mt-7 max-w-3xl text-base font-semibold leading-relaxed text-slate-700 sm:text-xl">
-            Les parents sont priés d’être présents pour prendre connaissance des résultats
-            du premier trimestre et échanger avec l’établissement.
-          </p>
-
-          <button
-            type="button"
-            onClick={closeReportCard}
-            className="mt-7 rounded-xl bg-blue-900 px-8 py-4 text-base font-black text-white shadow-lg transition hover:bg-blue-800 sm:text-lg">
-            J’ai pris connaissance
-          </button>
         </div>
       </div>
     );
