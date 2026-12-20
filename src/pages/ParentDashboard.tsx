@@ -14,6 +14,7 @@ import {
   ChevronDown,
   UserCog,
   Loader2,
+  Utensils,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -41,6 +42,7 @@ import { useGetNotesByStudentId } from "@/hooks/useNotes";
 import ParentInformationOverlay, {
   getWeakSubjectsAndAverage,
 } from "@/components/parent/ParentInformationOverlay";
+import ParentCantineTab from "@/components/parent/ParentCantineTab";
 
 type GradeEntry = {
   subject: string;
@@ -388,7 +390,7 @@ const ParentDashboard = () => {
         {activeChild && <ChildInfo childInfo={activeChild} />}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 gap-0.5 sm:gap-1 p-0">
+          <TabsList className="grid w-full grid-cols-5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 gap-0.5 sm:gap-1 p-0">
             <TabsTrigger
               value="dashboard"
               className={`flex flex-col sm:flex-row items-center justify-center sm:space-y-0 sm:space-x-1 lg:space-x-2 text-xs sm:text-sm py-2 px-1 sm:px-2 transition-all ${activeTab === "dashboard"
@@ -425,6 +427,15 @@ const ParentDashboard = () => {
               <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4" />
               <span className="text-xs sm:text-sm">Chat</span>
             </TabsTrigger>
+            <TabsTrigger
+              value="cantine"
+              className={`flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-1 lg:space-x-2 text-xs sm:text-sm py-2 px-1 sm:px-2 transition-all ${activeTab === "cantine"
+                  ? "bg-orange-500 text-white shadow-md"
+                  : "hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 text-gray-700 dark:text-gray-300"
+                }`}>
+              <Utensils className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="text-xs sm:text-sm">Cantine</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="dashboard" className="space-y-6">
@@ -453,6 +464,12 @@ const ParentDashboard = () => {
               children={currentParrent.children}
               selectedChild={activeChild}
               onSelectChild={setSelectedChild}
+            />
+          </TabsContent>
+          <TabsContent value="cantine" className="space-y-6">
+            <ParentCantineTab
+              studentId={activeChild.id}
+              studentName={`${activeChild.prenom || activeChild.firstName || ""} ${activeChild.nom || activeChild.lastName || ""}`.trim()}
             />
           </TabsContent>
         </Tabs>

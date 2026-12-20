@@ -9,6 +9,7 @@ import cours from './routes/cours';
 import emargements from './routes/emargements';
 import messages from './routes/messages';
 import notifications from './routes/notifications';
+import cantine from './routes/cantine';
 
 import { authMiddleware } from './middleware/auth';
 
@@ -47,5 +48,6 @@ app.route('/api/schools/:schoolId/cours', cours);
 app.route('/api/schools/:schoolId/emargements', emargements);
 app.route('/api/schools/:schoolId/messages', messages);
 app.route('/api/schools/:schoolId/notifications', notifications);
+app.route('/api/schools/:schoolId/cantine', cantine);
 
 export default app;

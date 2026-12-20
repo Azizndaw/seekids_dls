@@ -22,6 +22,7 @@ import ParentSettings from "./pages/ParentSettings";
 import UserManagement from "./pages/UserManagement";
 import SchoolReports from "./pages/SchoolReports";
 import GeneralSchedule from "./pages/GeneralSchedule";
+import AdminCantine from "./pages/AdminCantine";
 import { SocketProvider } from "./socket/SocketContext";
 import SocketManager from "./socket/SocketManager";
 import PlanningSyncListener from "./components/PlanningSyncListener";
@@ -97,6 +98,14 @@ const App = () => (
                 element={
                   <ProtectedRoute requiredRole="administration">
                     <GeneralSchedule />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin-cantine"
+                element={
+                  <ProtectedRoute requiredRole="administration">
+                    <AdminCantine />
                   </ProtectedRoute>
                 }
               />

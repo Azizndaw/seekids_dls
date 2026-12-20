@@ -17,6 +17,7 @@ import {
   MessageSquare,
   Shield,
   Settings,
+  Utensils,
 } from "lucide-react";
 import AdminAttendanceHistory from "@/components/AdminAttendanceHistory";
 import AdminTeacherAttendance from "@/components/AdminTeacherAttendance";
@@ -182,6 +183,12 @@ const AdminDashboard = () => {
       description: "Gérer les emplois du temps",
       icon: Calendar,
       action: () => navigate("/admin-general-schedule"),
+    },
+    {
+      title: "Cantine",
+      description: "Menus, commandes et cuisine",
+      icon: Utensils,
+      action: () => navigate("/admin-cantine"),
     },
   ];
 
