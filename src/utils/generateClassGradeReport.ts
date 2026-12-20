@@ -46,7 +46,7 @@ const drawSenegalFlag = (doc: jsPDF, x: number, y: number, width: number, height
 
   const centerX = x + width / 2;
   const centerY = y + height / 2;
-  const outerRadius = height * 0.31;
+  const outerRadius = height * 0.24;
   const innerRadius = outerRadius * 0.42;
   const points: number[] = [];
 
@@ -124,7 +124,7 @@ export const generateClassGradeReport = async (
     if (!logo) return;
     doc.saveGraphicsState();
     if ((doc as any).GState) {
-      doc.setGState(new (doc as any).GState({ opacity: 0.055 }));
+      doc.setGState(new (doc as any).GState({ opacity: 0.12 }));
     }
     doc.addImage(logo.dataUrl, logo.format, pageWidth / 2 - 35, pageHeight / 2 - 35, 70, 70);
     doc.restoreGraphicsState();
@@ -198,7 +198,7 @@ export const generateClassGradeReport = async (
     doc.text(`Retards : ${(student.attendance || []).filter((item) => item.type === "RETARD").length}`, 150, 77);
 
     const summaryY = 83;
-    doc.setFillColor(30, 64, 175);
+    doc.setFillColor(71, 91, 116);
     doc.roundedRect(13, summaryY, pageWidth - 26, 19, 2, 2, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
@@ -250,7 +250,7 @@ export const generateClassGradeReport = async (
         valign: "middle",
       },
       headStyles: {
-        fillColor: [30, 64, 175],
+        fillColor: [71, 91, 116],
         textColor: 255,
         fontStyle: "bold",
         halign: "center",
