@@ -36,6 +36,48 @@ const getAppreciation = (average: number) => {
 
 const getRankLabel = (rank: number) => (rank === 1 ? "1er" : `${rank}ème`);
 
+const drawSenegalFlag = (doc: jsPDF, x: number, y: number, width: number, height: number) => {
+  doc.setFillColor(0, 145, 72);
+  doc.rect(x, y, width / 3, height, "F");
+  doc.setFillColor(255, 215, 0);
+  doc.rect(x + width / 3, y, width / 3, height, "F");
+  doc.setFillColor(206, 17, 38);
+  doc.rect(x + (width / 3) * 2, y, width / 3, height, "F");
+
+  const centerX = x + width / 2;
+  const centerY = y + height / 2;
+  const outerRadius = height * 0.31;
+  const innerRadius = outerRadius * 0.42;
+  const points: number[] = [];
+
+  for (let index = 0; index < 10; index += 1) {
+    const radius = index % 2 === 0 ? outerRadius : innerRadius;
+    const angle = -Math.PI / 2 + (index * Math.PI) / 5;
+    points.push(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
+  }
+
+  doc.setFillColor(0, 145, 72);
+  doc.setDrawColor(0, 145, 72);
+  doc.setLineWidth(0.1);
+  const relativeSegments: number[][] = [];
+  for (let index = 0; index < 10; index += 1) {
+    const currentX = points[index * 2];
+    const currentY = points[index * 2 + 1];
+    const nextIndex = (index + 1) % 10;
+    const nextX = points[nextIndex * 2];
+    const nextY = points[nextIndex * 2 + 1];
+    relativeSegments.push([nextX - currentX, nextY - currentY]);
+  }
+  doc.lines(
+    relativeSegments,
+    points[0],
+    points[1],
+    [1, 1],
+    "F",
+    true,
+  );
+};
+
 export const generateClassGradeReport = async (
   classeReport: ClasseAverageDTO,
   logoUrl: string,
@@ -89,14 +131,7 @@ export const generateClassGradeReport = async (
   };
 
   const drawHeader = () => {
-    doc.setFillColor(29, 78, 216);
-    doc.rect(0, 0, pageWidth, 8, "F");
-    doc.setFillColor(250, 204, 21);
-    doc.rect(0, 8, pageWidth / 3, 2, "F");
-    doc.setFillColor(220, 38, 38);
-    doc.rect(pageWidth / 3, 8, pageWidth / 3, 2, "F");
-    doc.setFillColor(22, 163, 74);
-    doc.rect((pageWidth / 3) * 2, 8, pageWidth / 3, 2, "F");
+    drawSenegalFlag(doc, pageWidth - 30, 13, 17, 11);
 
     if (logo) {
       doc.addImage(logo.dataUrl, logo.format, 13, 13, 25, 25);
@@ -105,18 +140,21 @@ export const generateClassGradeReport = async (
     doc.setTextColor(30, 41, 59);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
-    doc.text("RÉPUBLIQUE DU SÉNÉGAL", 43, 16);
+    doc.text("République du Sénégal", 43, 16);
     doc.setFont("helvetica", "normal");
-    doc.text("Un Peuple - Un But - Une Foi", 43, 21);
-    doc.text("Ministère de l'Éducation nationale", 43, 26);
-
+    doc.text("Ministère de l'Éducation Nationale", 43, 21);
+    doc.text("INSPECTION D’ACADÉMIE DE DAKAR", 43, 26);
+    doc.text("IEF DES ALMADIES", 43, 31);
+    doc.setFont("helvetica", "italic");
+    doc.text("Collège Lycée Privé de Référence Trilingue", 43, 36);
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.text("DAKAR LEADERS SCHOOL", pageWidth - 13, 16, { align: "right" });
+    doc.setFontSize(9);
+    doc.text("DAKAR LEADERS SCHOOL-DLS", 43, 41);
+
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
-    doc.text("Année scolaire 2026 - 2027", pageWidth - 13, 22, { align: "right" });
-    doc.text(periodLabel, pageWidth - 13, 27, { align: "right" });
+    doc.text("Année scolaire 2026 - 2027", pageWidth - 13, 31, { align: "right" });
+    doc.text(periodLabel, pageWidth - 13, 36, { align: "right" });
 
     doc.setFillColor(245, 248, 252);
     doc.roundedRect(13, 43, pageWidth - 26, 12, 2, 2, "F");
@@ -191,7 +229,6 @@ export const generateClassGradeReport = async (
       return [
         grade.discipline,
         grade.hasDevoir ? formatValue(grade.devoir) : "—",
-        grade.hasComposition ? formatValue(grade.composition) : "—",
         formatValue(grade.average),
         String(grade.coefficient),
         rankValue ? getRankLabel(rankValue) : "—",
@@ -201,8 +238,8 @@ export const generateClassGradeReport = async (
 
     autoTable(doc, {
       startY: 108,
-      head: [["Matière", "Devoir", "Comp.", "Moyenne", "Coef.", "Rang", "Appréciation"]],
-      body: subjectRows.length > 0 ? subjectRows : [["Aucune note", "—", "—", "—", "—", "—", "—"]],
+      head: [["Matière", "Devoir", "Moyenne", "Coef.", "Rang", "Appréciation"]],
+      body: subjectRows.length > 0 ? subjectRows : [["Aucune note", "—", "—", "—", "—", "—"]],
       theme: "grid",
       margin: { left: 13, right: 13 },
       styles: {
@@ -222,15 +259,14 @@ export const generateClassGradeReport = async (
       columnStyles: {
         0: { cellWidth: 42, fontStyle: "bold" },
         1: { halign: "center", cellWidth: 17 },
-        2: { halign: "center", cellWidth: 17 },
-        3: { halign: "center", cellWidth: 21, fontStyle: "bold" },
-        4: { halign: "center", cellWidth: 14 },
-        5: { halign: "center", cellWidth: 17 },
-        6: { cellWidth: 43 },
+        2: { halign: "center", cellWidth: 21, fontStyle: "bold" },
+        3: { halign: "center", cellWidth: 14 },
+        4: { halign: "center", cellWidth: 17 },
+        5: { cellWidth: 70 },
       },
       didParseCell: (data) => {
-        if (data.section === "body" && data.column.index === 3) {
-          const average = Number(subjectRows[data.row.index]?.[3] || 0);
+        if (data.section === "body" && data.column.index === 2) {
+          const average = Number(subjectRows[data.row.index]?.[2] || 0);
           data.cell.styles.textColor = average >= 10 ? [21, 128, 61] : [185, 28, 28];
         }
       },
