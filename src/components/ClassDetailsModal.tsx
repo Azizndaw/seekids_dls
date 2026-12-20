@@ -67,7 +67,9 @@ const ClassDetailsModal = ({ isOpen, onClose, className }: ClassDetailsModalProp
 
   const handleDownloadReport = () => {
     if (classeReport) {
-      generateClassGradeReport(classeReport, logo);
+      generateClassGradeReport(classeReport, logo, {
+        period: filterSemester === 1 ? "semestre1" : filterSemester === 2 ? "semestre2" : "all",
+      });
     }
   };
 
