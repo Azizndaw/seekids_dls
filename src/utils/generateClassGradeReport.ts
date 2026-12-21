@@ -89,7 +89,7 @@ export const generateClassGradeReport = async (
       ? "Premier semestre"
       : period === "semestre2"
         ? "Deuxième semestre"
-        : "Année scolaire";
+        : "";
 
   const allStudents = classeReport.studentsData || [];
   const studentsWithStats = allStudents.map((student) => ({
@@ -154,7 +154,9 @@ export const generateClassGradeReport = async (
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.text("Année scolaire 2026 - 2027", pageWidth - 13, 31, { align: "right" });
-    doc.text(periodLabel, pageWidth - 13, 36, { align: "right" });
+    if (periodLabel) {
+      doc.text(periodLabel, pageWidth - 13, 36, { align: "right" });
+    }
 
     doc.setFillColor(245, 248, 252);
     doc.roundedRect(13, 43, pageWidth - 26, 12, 2, 2, "F");
