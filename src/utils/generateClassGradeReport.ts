@@ -308,10 +308,14 @@ export const generateClassGradeReport = async (
     doc.setFont("helvetica", "bold");
     doc.text(decisionText, 112, attendanceY + 15);
 
-    const signatureY = 252;
+    const directorLabelY = 252;
+    const directorBoxY = 257;
     doc.setDrawColor(148, 163, 184);
-    doc.roundedRect(13, signatureY, 70, 18, 2, 2, "S");
-    doc.roundedRect(pageWidth - 83, signatureY, 70, 18, 2, 2, "S");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(30, 41, 59);
+    doc.text("Le Directeur des Études", pageWidth - 13, directorLabelY, { align: "right" });
+    doc.roundedRect(pageWidth - 83, directorBoxY, 70, 18, 2, 2, "S");
 
     drawFooter(pageIndex + 1);
   });
