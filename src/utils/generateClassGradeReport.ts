@@ -173,7 +173,6 @@ export const generateClassGradeReport = async (
     doc.setFontSize(7);
     doc.setTextColor(100, 116, 139);
     doc.text("Dakar Leaders School • Document pédagogique confidentiel", 13, pageHeight - 7);
-    doc.text(`Page ${pageNumber}`, pageWidth - 13, pageHeight - 7, { align: "right" });
   };
 
   studentsToPrint.forEach(({ student, stats }, pageIndex) => {
@@ -309,15 +308,10 @@ export const generateClassGradeReport = async (
     doc.setFont("helvetica", "bold");
     doc.text(decisionText, 112, attendanceY + 15);
 
-    const signatureY = 276;
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(30, 41, 59);
-    doc.text("Signature du responsable", 13, signatureY);
-    doc.text("Le Directeur des Études", pageWidth - 13, signatureY, { align: "right" });
+    const signatureY = 252;
     doc.setDrawColor(148, 163, 184);
-    doc.line(13, signatureY + 10, 83, signatureY + 10);
-    doc.line(pageWidth - 83, signatureY + 10, pageWidth - 13, signatureY + 10);
+    doc.roundedRect(13, signatureY, 70, 18, 2, 2, "S");
+    doc.roundedRect(pageWidth - 83, signatureY, 70, 18, 2, 2, "S");
 
     drawFooter(pageIndex + 1);
   });
